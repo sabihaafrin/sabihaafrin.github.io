@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sabiha Afrin Siddiqua</title>
+<style>
+  :root{
+    --bg:#0a0e17;
+    --surface:#111726;
+    --surface-2:#161d2e;
+    --border:rgba(255,255,255,.08);
+    --border-strong:rgba(255,255,255,.14);
+    --text:#e7ebf3;
+    --muted:#98a3b8;
+    --muted-2:#7b8599;
+    --accent:#5b9dff;
+    --accent-2:#86b6ff;
+    --pill:rgba(91,157,255,.12);
+    --pill-border:rgba(91,157,255,.30);
+    --radius:14px;
+    --maxw:860px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+
+  /* NAV */
+  header.nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(10,14,23,.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-inner{
+    max-width:var(--maxw);margin:0 auto;padding:16px 22px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+  }
+  .brand{font-weight:700;letter-spacing:-.01em;font-size:1rem}
+  .nav-links{display:flex;gap:22px;font-size:.92rem}
+  .nav-links a{color:var(--muted);transition:color .18s}
+  .nav-links a:hover{color:var(--text)}
+  @media(max-width:620px){.nav-links{display:none}}
+
+  /* SECTIONS */
+  section{padding:64px 0;border-top:1px solid var(--border)}
+  section:first-of-type{border-top:none}
+  .eyebrow{
+    font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--muted-2);margin:0 0 26px;
+  }
+
+  /* HERO */
+  .hero{padding:58px 0 60px;border-top:none}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--pill);border:1px solid var(--pill-border);
+    color:var(--accent-2);font-size:.8rem;font-weight:600;
+    padding:7px 14px;border-radius:999px;margin-bottom:22px;
+  }
+  .badge .dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  h1{
+    font-size:clamp(2.3rem,7vw,3.5rem);line-height:1.05;margin:0 0 14px;
+    letter-spacing:-.025em;font-weight:800;
+  }
+  .tagline{font-size:clamp(1.05rem,3vw,1.3rem);font-weight:650;color:var(--accent);margin:0 0 20px;letter-spacing:-.01em}
+  .lead{font-size:1.12rem;color:var(--text);max-width:640px;margin:0 0 20px}
+  .meta{color:var(--muted);font-size:.95rem;margin:0 0 30px}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:11px 18px;border-radius:10px;font-size:.92rem;font-weight:600;
+    border:1px solid var(--border-strong);background:var(--surface-2);
+    transition:transform .15s,border-color .18s,background .18s;
+  }
+  .btn:hover{transform:translateY(-2px);border-color:var(--accent);background:var(--surface)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#07101f}
+  .btn.primary:hover{background:var(--accent-2);border-color:var(--accent-2)}
+
+  /* ABOUT */
+  .about p{color:var(--muted);font-size:1.05rem;max-width:680px;margin:0 0 16px}
+  .about p strong{color:var(--text);font-weight:650}
+
+  /* PROJECTS */
+  .projects-grid{display:grid;gap:16px}
+  .card{
+    background:var(--surface);border:1px solid var(--border);
+    border-radius:var(--radius);padding:24px;
+    transition:border-color .2s,transform .2s,background .2s;
+  }
+  .card:hover{border-color:var(--border-strong);transform:translateY(-3px);background:var(--surface-2)}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  .tag{
+    font-size:.68rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--accent-2);background:var(--pill);border:1px solid var(--pill-border);
+    padding:4px 9px;border-radius:6px;
+  }
+  .card h3{margin:0 0 10px;font-size:1.2rem;letter-spacing:-.01em;font-weight:700}
+  .card p{margin:0 0 16px;color:var(--muted);font-size:.98rem}
+  .card .note{color:var(--accent-2);font-weight:600}
+  .card-links{display:flex;flex-wrap:wrap;gap:16px;font-size:.9rem;font-weight:600}
+  .card-links a{color:var(--accent);display:inline-flex;align-items:center;gap:6px}
+  .card-links a:hover{color:var(--accent-2)}
+  .card-links .static{color:var(--muted-2);font-weight:500}
+
+  /* EXPERIENCE */
+  .xp{display:grid;gap:4px}
+  .xp-item{padding:18px 0;border-bottom:1px solid var(--border)}
+  .xp-item:last-child{border-bottom:none}
+  .xp-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;align-items:baseline}
+  .xp-role{font-weight:700;font-size:1.03rem}
+  .xp-when{color:var(--muted-2);font-size:.88rem;white-space:nowrap}
+  .xp-org{color:var(--accent-2);font-size:.92rem;font-weight:600;margin:2px 0 6px}
+  .xp-desc{color:var(--muted);font-size:.95rem;margin:0}
+
+  /* SKILLS */
+  .skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
+  @media(max-width:620px){.skills-grid{grid-template-columns:1fr;gap:22px}}
+  .skill-group h4{margin:0 0 12px;font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    font-size:.86rem;padding:6px 12px;border-radius:8px;
+    background:var(--surface);border:1px solid var(--border);color:var(--text);
+  }
+
+  /* EDUCATION */
+  .edu-item{padding:18px 0;border-bottom:1px solid var(--border)}
+  .edu-item:last-child{border-bottom:none}
+  .edu-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;align-items:baseline}
+  .edu-deg{font-weight:700;font-size:1.03rem}
+  .edu-when{color:var(--muted-2);font-size:.88rem}
+  .edu-school{color:var(--muted);font-size:.93rem;margin:3px 0 0}
+  .edu-school .hl{color:var(--accent-2);font-weight:600}
+
+  /* CONTACT */
+  .contact p{color:var(--muted);font-size:1.05rem;max-width:620px;margin:0 0 24px}
+  .contact-links{display:flex;flex-wrap:wrap;gap:12px}
+
+  footer{padding:36px 0 48px;border-top:1px solid var(--border);color:var(--muted-2);font-size:.85rem;text-align:center}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="brand">Sabiha Afrin Siddiqua</div>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="badge"><span class="dot"></span>MSc AI &amp; Data Science &middot; Distinction</div>
+    <h1>Sabiha Afrin Siddiqua</h1>
+    <p class="tagline">AI, Data Science &amp; NLP &middot; Applied Machine Learning Research</p>
+    <p class="lead">I build and evaluate machine learning models across NLP, computer vision and neuroimaging, and I care as much about testing where a model breaks as about getting it to work.</p>
+    <p class="meta">MSc Artificial Intelligence &amp; Data Science, University of Hull &middot; Hull, UK &middot; Open to AI, data science and NLP roles</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:sabiha.afrin.siddiqua@gmail.com">Email me</a>
+      <a class="btn" href="https://github.com/sabihaafrin" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/sabiha-afrin-07bb811aa/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="#" data-placeholder="cv">Download CV</a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="about">
+    <p class="eyebrow">About</p>
+    <p>I recently completed an <strong>MSc in Artificial Intelligence and Data Science at the University of Hull</strong>, finishing with a Distinction across all taught modules and my dissertation. My interests sit where language, vision and applied research meet: large language models, NLP, deep learning and the honest evaluation of what these models actually do.</p>
+    <p>My work spans a financial-sentiment thesis probing whether LLMs can mimic human judgement, a multi-agent fraud detection system, training-free video grounding research on CCTV footage, and large-scale 3D medical imaging. Alongside this I founded the <strong>Hard Skills Lab</strong>, an online, globally focused skills lab, and I have earlier industry experience in data auditing, image annotation and Java / Spring Boot development.</p>
+    <p>I am now looking for <strong>UK roles in AI, data science and NLP</strong>, and I am also applying for a PhD to take my research further.</p>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <p class="eyebrow">Selected Projects</p>
+    <div class="projects-grid">
+
+      <div class="card">
+        <div class="tags"><span class="tag">Python</span><span class="tag">NLP</span><span class="tag">LLMs</span></div>
+        <h3>LLMs as Mimics: Financial Sentiment Analysis</h3>
+        <p>MSc thesis comparing large language models against human-annotated financial sentiment on a unified sentiment-to-pragmatics scale. Three behavioural error-analysis methods (confusion-matrix analysis, cross-model error overlap, and pragmatic breakdown by linguistic phenomenon) measure where models agree, where nuance makes them diverge, and how they compare with FinBERT. Built on Financial PhraseBank, FiQA-SA and SubjECTive-QA, using Groq-hosted Llama 3 inference and Colab. <span class="note">Marked 70 (report) and 72 (viva); planned for publication.</span></p>
+        <div class="card-links"><span class="static">Dissertation &middot; University of Hull</span></div>
+      </div>
+
+      <div class="card">
+        <div class="tags"><span class="tag">Python</span><span class="tag">Agentic AI</span></div>
+        <h3>Multi-Agent Fraud Detection</h3>
+        <p>A multi-agent system for fraud detection with a live monitoring dashboard, coordinating specialised agents to flag suspicious activity. <span class="note">Placed 2nd at the Agentic AI Bootcamp showcase, DAIM Lab, University of Hull.</span></p>
+        <div class="card-links"><span class="static">Showcase project &middot; DAIM Lab</span></div>
+      </div>
+
+      <div class="card">
+        <div class="tags"><span class="tag">Research</span><span class="tag">Computer Vision</span></div>
+        <h3>Parse-then-Ground: Temporal Grounding in CCTV</h3>
+        <p>A co-authored independent research paper on training-free video temporal grounding of colloquial, multi-step queries in CCTV footage, contributing both a new benchmark and a method. Aimed at a 2027 datasets-and-benchmarks or applications venue.</p>
+        <div class="card-links"><span class="static">Research paper &middot; in progress</span></div>
+      </div>
+
+      <div class="card">
+        <div class="tags"><span class="tag">Deep Learning</span><span class="tag">Neuroimaging</span></div>
+        <h3>3D Medical Imaging &amp; Mental-Health Prediction</h3>
+        <p>Processed roughly 390 GB of fMRI and T1-weighted brain scans from OpenNeuro and ABCD, then applied 3D-CNNs, Vision Transformers and SVMs to model imaging patterns associated with mental-health outcomes.</p>
+        <div class="card-links"><span class="static">Research project</span></div>
+      </div>
+
+      <div class="card">
+        <div class="tags"><span class="tag">Python</span><span class="tag">Risk Modelling</span></div>
+        <h3>Credit-Risk Monitoring Platform</h3>
+        <p>Collaborator with push access on a credit-risk monitoring platform, contributing to a shared codebase for tracking and surfacing credit risk.</p>
+        <div class="card-links"><a href="https://github.com/Hugues-hash/Credit-Risk-Monitoring-Platform" target="_blank" rel="noopener">View on GitHub &rarr;</a></div>
+      </div>
+
+      <div class="card">
+        <div class="tags"><span class="tag">Python</span><span class="tag">Data Mining</span></div>
+        <h3>Big Data &amp; Network Analysis</h3>
+        <p>Two-part data-mining study: temporal patterns, Apriori association rules, KMeans and DBSCAN clustering, and SARIMA forecasting on UK STATS19 road-accident data; plus social-network analysis on the SNAP Facebook dataset using NetworkX with Louvain and Girvan-Newman community detection.</p>
+        <div class="card-links"><span class="static">MSc coursework</span></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <p class="eyebrow">Experience</p>
+    <div class="xp">
+
+      <div class="xp-item">
+        <div class="xp-head"><span class="xp-role">Founder / Content Manager &amp; Coordinator</span><span class="xp-when">2026 to present</span></div>
+        <div class="xp-org">Hard Skills Lab</div>
+        <p class="xp-desc">Launched an online, globally focused skills lab. Manage its social media content, design curriculum content, and coordinate students applying to join, while exploring an international skilling partnership.</p>
+      </div>
+
+      <div class="xp-item">
+        <div class="xp-head"><span class="xp-role">Data &amp; Record Auditing</span><span class="xp-when">Prior</span></div>
+        <div class="xp-org">Quantanite</div>
+        <p class="xp-desc">Audited data and records for quality and accuracy as part of large-scale data operations.</p>
+      </div>
+
+      <div class="xp-item">
+        <div class="xp-head"><span class="xp-role">Image Annotation &amp; Segmentation</span><span class="xp-when">Prior</span></div>
+        <div class="xp-org">Remotasks</div>
+        <p class="xp-desc">Produced image annotation and segmentation for computer-vision training datasets.</p>
+      </div>
+
+      <div class="xp-item">
+        <div class="xp-head"><span class="xp-role">Support Worker</span><span class="xp-when">Prior</span></div>
+        <div class="xp-org">Hull Sisters</div>
+        <p class="xp-desc">Coordinated and supported women from different backgrounds, taught English and basic IT classes, and ran the administrative side of the facility.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <p class="eyebrow">Technical Toolkit</p>
+    <div class="skills-grid">
+
+      <div class="skill-group">
+        <h4>Languages</h4>
+        <div class="chips">
+          <span class="chip">Python</span>
+          <span class="chip">Java</span>
+          <span class="chip">SQL</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <h4>Machine Learning &amp; NLP</h4>
+        <div class="chips">
+          <span class="chip">Deep learning</span>
+          <span class="chip">NLP</span>
+          <span class="chip">LLMs (Llama 3, FinBERT)</span>
+          <span class="chip">3D-CNNs</span>
+          <span class="chip">Vision Transformers</span>
+          <span class="chip">SVMs</span>
+          <span class="chip">Multi-agent systems</span>
+          <span class="chip">Model evaluation</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <h4>Data &amp; Methods</h4>
+        <div class="chips">
+          <span class="chip">Time-series forecasting (SARIMA)</span>
+          <span class="chip">Clustering (KMeans, DBSCAN)</span>
+          <span class="chip">Association rules (Apriori)</span>
+          <span class="chip">Network analysis</span>
+          <span class="chip">Sentiment analysis</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <h4>Libraries &amp; Tools</h4>
+        <div class="chips">
+          <span class="chip">scikit-learn</span>
+          <span class="chip">pandas</span>
+          <span class="chip">NumPy</span>
+          <span class="chip">NetworkX</span>
+          <span class="chip">Matplotlib</span>
+          <span class="chip">Jupyter</span>
+          <span class="chip">Groq API</span>
+          <span class="chip">Google Colab</span>
+          <span class="chip">Spring Boot</span>
+          <span class="chip">Git</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <p class="eyebrow">Education</p>
+
+    <div class="edu-item">
+      <div class="edu-head"><span class="edu-deg">MSc, Artificial Intelligence &amp; Data Science</span><span class="edu-when">2025 to 2026</span></div>
+      <p class="edu-school">University of Hull, UK &middot; <span class="hl">Distinction</span> across all taught modules and dissertation</p>
+    </div>
+
+    <div class="edu-item">
+      <div class="edu-head"><span class="edu-deg">PhD Applicant</span><span class="edu-when">2026</span></div>
+      <p class="edu-school">Applying for doctoral research in AI and data science</p>
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <p class="eyebrow">Contact</p>
+    <p>I am open to UK roles in AI, data science and NLP, and to research collaborations. The quickest way to reach me is by email.</p>
+    <div class="contact-links">
+      <a class="btn primary" href="mailto:sabiha.afrin.siddiqua@gmail.com">sabiha.afrin.siddiqua@gmail.com</a>
+      <a class="btn" href="tel:+447352308760">+44 7352 308760</a>
+      <a class="btn" href="https://www.linkedin.com/in/sabiha-afrin-07bb811aa/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/sabihaafrin" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">&copy; 2026 Sabiha Afrin Siddiqua &middot; Hull, UK</div>
+</footer>
+
+</body>
+</html>
